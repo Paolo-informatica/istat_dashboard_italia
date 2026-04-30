@@ -13,8 +13,6 @@
   --radius:14px;
 }
 
-*{box-sizing:border-box;margin:0;padding:0}
-
 body{
   font-family:'Inter', sans-serif;
   background: radial-gradient(circle at top, #1f2937, #0b1220 60%, #050814);
@@ -87,7 +85,7 @@ body{
   border:1px solid var(--border);
   border-radius:12px;
   padding:14px;}
-  
+
 canvas{max-width:100%}
 
 body { font-family: var(--font-sans); }
@@ -112,6 +110,7 @@ body { font-family: var(--font-sans); }
 .kpi-badge { display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-top: 4px; font-weight: 500; }
 .badge-up { background: #EAF3DE; color: #3B6D11; }
 .badge-down { background: #FCEBEB; color: #A32D2D; }
+.badge-neutral { background: #E6F1FB; color: #185FA5; }
 .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .charts-grid.single { grid-template-columns: 1fr; }
 .chart-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
@@ -121,9 +120,36 @@ body { font-family: var(--font-sans); }
 .legend-item { display: flex; align-items: center; gap: 4px; }
 .leg-sq { width: 9px; height: 9px; border-radius: 2px; }
 .istat-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; background: #E6F1FB; color: #185FA5; padding: 3px 8px; border-radius: 4px; margin-bottom: 1rem; font-weight: 500; }
+
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+.compare-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; }
+.compare-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.compare-card .tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 4px; margin-bottom: 10px; font-weight: 500; }
+.compare-card ul { list-style: none; padding: 0; }
+.compare-card ul li { font-size: 12px; color: var(--color-text-secondary); padding: 4px 0; border-bottom: 0.5px solid var(--color-border-tertiary); display: flex; gap: 6px; align-items: flex-start; }
+.compare-card ul li:last-child { border-bottom: none; }
+.compare-card ul li::before { content: "›"; color: var(--color-text-tertiary); flex-shrink: 0; }
+
+.diff-row { display: flex; gap: 12px; margin: 8px 0; }
+.diff-pill { flex: 1; background: var(--color-background-secondary); border-radius: 8px; padding: 8px 10px; font-size: 11px; }
+.diff-pill strong { font-size: 12px; display: block; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+
+.concl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+.concl-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+.concl-card .icon { font-size: 16px; margin-bottom: 6px; }
+.concl-card h4 { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.concl-card p { font-size: 11px; color: var(--color-text-secondary); line-height: 1.5; }
+
+.critica-block { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 12px; }
+.critica-block h4 { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 6px; }
+.critica-block p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; }
+.critica-score { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.score-bar { flex: 1; height: 6px; background: var(--color-border-tertiary); border-radius: 3px; overflow: hidden; }
+.score-fill { height: 100%; border-radius: 3px; }
+.score-label { font-size: 10px; color: var(--color-text-tertiary); min-width: 28px; text-align: right; }
 </style>
 
-<center><h2 class="sr-only">Dashboard ISTAT Italia — statistiche su innovazione, digitalizzazione, imprese, occupazione e sostenibilità</h2></center>
+<h2 class="sr-only">Dashboard ISTAT Italia — statistiche su innovazione, digitalizzazione, imprese, occupazione, sostenibilità, industria 4.0/5.0, conclusioni e analisi critica</h2>
 <div class="layout">
   <nav class="sidebar">
     <div class="sidebar-title">Temi</div>
@@ -132,6 +158,9 @@ body { font-family: var(--font-sans); }
     <div class="nav-item" onclick="showSection('occ')" id="nav-occ"><span class="nav-dot" style="background:#D85A30"></span>Occupazione</div>
     <div class="nav-item" onclick="showSection('imp')" id="nav-imp"><span class="nav-dot" style="background:#7F77DD"></span>Imprese</div>
     <div class="nav-item" onclick="showSection('sos')" id="nav-sos"><span class="nav-dot" style="background:#639922"></span>Sostenibilità</div>
+    <div class="nav-item" onclick="showSection('i45')" id="nav-i45"><span class="nav-dot" style="background:#EF9F27"></span>Industria 4.0 e 5.0</div>
+    <div class="nav-item" onclick="showSection('con')" id="nav-con"><span class="nav-dot" style="background:#D4537E"></span>Conclusioni</div>
+    <div class="nav-item" onclick="showSection('cri')" id="nav-cri"><span class="nav-dot" style="background:#888780"></span>Analisi critica</div>
     <div style="margin-top: 2rem; padding: 0 1rem;">
       <div style="font-size: 10px; color: var(--color-text-tertiary); line-height: 1.5;">Fonte: ISTAT<br>Dati 2019–2025</div>
     </div>
@@ -164,7 +193,7 @@ body { font-family: var(--font-sans); }
         <div class="chart-card">
           <h3>PMI — livello base digitalizzazione DII (%)</h3>
           <p>Progressione verso obiettivo europeo 2030 (90%)</p>
-          <div class="legend"><span class="legend-item"><span class="leg-sq" style="background:#7F77DD"></span>Italia PMI</span><span class="legend-item"><span class="leg-sq" style="background:#E24B4A" style="border:1px dashed #E24B4A"></span>Target UE 2030</span></div>
+          <div class="legend"><span class="legend-item"><span class="leg-sq" style="background:#7F77DD"></span>Italia PMI</span><span class="legend-item"><span class="leg-sq" style="background:#E24B4A"></span>Target UE 2030</span></div>
           <div style="position:relative;height:200px"><canvas id="c2" role="img" aria-label="DII base PMI italiane: 68.1% 2023, 70.2% 2024, 88.3% 2025">Dati: 68.1% 2023, 70.2% 2024, 88.3% 2025.</canvas></div>
         </div>
         <div class="chart-card" style="grid-column:1/-1">
@@ -315,6 +344,195 @@ body { font-family: var(--font-sans); }
           <p>Fattori che spingono le imprese verso innovazioni a basso impatto ambientale</p>
           <div style="position:relative;height:180px"><canvas id="c15" role="img" aria-label="Driver sostenibilità: normativa 58.3%, volontario 54.9%, agevolazioni 48.2%, domanda eco 45.6%">Driver innovazione sostenibile.</canvas></div>
         </div>
+      </div>
+    </div>
+
+    <!-- INDUSTRIA 4.0 E 5.0 -->
+    <div class="section" id="sec-i45">
+      <div class="section-header">
+        <div class="istat-badge">ISTAT · MISE · Commissione Europea — Piano Transizione 5.0 (2024)</div>
+        <h2>Industria 4.0 e Industria 5.0</h2>
+        <p>Adozione tecnologie abilitanti, confronto paradigmatico e traiettoria italiana verso la manifattura del futuro</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Imprese con IoT industriale</div><div class="kpi-value">28,4%</div><div class="kpi-sub">≥50 addetti · 2024</div><span class="kpi-badge badge-up">+6pp vs 2022</span></div>
+        <div class="kpi"><div class="kpi-label">Imprese con robot collab.</div><div class="kpi-value">11,2%</div><div class="kpi-sub">manifattura ≥50 add.</div><span class="kpi-badge badge-up">+3,1pp</span></div>
+        <div class="kpi"><div class="kpi-label">Adozione digital twin</div><div class="kpi-value">8,7%</div><div class="kpi-sub">imprese manifatturiere · 2024</div></div>
+        <div class="kpi"><div class="kpi-label">Imprese con prog. 5.0</div><div class="kpi-value">4,3%</div><div class="kpi-sub">pilota o avanzato · 2024</div><span class="kpi-badge badge-neutral">nuovo paradigma</span></div>
+        <div class="kpi"><div class="kpi-label">Fondi PNRR Transiz. 5.0</div><div class="kpi-value">6,3 Mld €</div><div class="kpi-sub">stanziati al 2026</div></div>
+        <div class="kpi"><div class="kpi-label">Credito d'imposta 4.0 (2023)</div><div class="kpi-value">2,1 Mld €</div><div class="kpi-sub">fruito da ~35.000 imprese</div></div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="compare-card">
+          <h3 style="color:#EF9F27">Industria 4.0</h3>
+          <span class="tag" style="background:#FAEEDA;color:#633806">Paradigma 2011 → oggi</span>
+          <ul>
+            <li>Interconnessione macchine e sistemi (IoT, CPS)</li>
+            <li>Automazione spinta e produzione flessibile</li>
+            <li>Big data, analytics e decisioni basate sui dati</li>
+            <li>Cloud manufacturing e supply chain digitale</li>
+            <li>Obiettivo centrale: efficienza e produttività</li>
+            <li>Rapporto uomo-macchina: sostituzione progressiva</li>
+            <li>Sostenibilità come effetto secondario</li>
+            <li>Misurazione tramite KPI di output e riduzione costi</li>
+          </ul>
+        </div>
+        <div class="compare-card" style="border-color:#1D9E75">
+          <h3 style="color:#1D9E75">Industria 5.0</h3>
+          <span class="tag" style="background:#E1F5EE;color:#085041">Paradigma 2021 → futuro</span>
+          <ul>
+            <li>Collaborazione uomo-robot (cobotic), skills umane al centro</li>
+            <li>Resilienza sistemica e adattabilità alle crisi</li>
+            <li>Sostenibilità ambientale come obiettivo primario</li>
+            <li>Inclusione, benessere lavorativo e welfare tecnologico</li>
+            <li>Obiettivo centrale: valore sociale e pianeta</li>
+            <li>Rapporto uomo-macchina: complementarità e potenziamento</li>
+            <li>Circolarità integrata nel design del processo</li>
+            <li>KPI estesi: impatto sociale, ambientale, occupazionale</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="charts-grid" style="margin-top:14px">
+        <div class="chart-card">
+          <h3>Adozione tecnologie Industria 4.0 nelle imprese italiane (%, 2022–2024)</h3>
+          <p>Manifattura con ≥50 addetti — principali tecnologie abilitanti</p>
+          <div class="legend">
+            <span class="legend-item"><span class="leg-sq" style="background:#EF9F27"></span>2022</span>
+            <span class="legend-item"><span class="leg-sq" style="background:#BA7517"></span>2024</span>
+          </div>
+          <div style="position:relative;height:220px"><canvas id="ci1" role="img" aria-label="Tecnologie 4.0: IoT 22.4%/28.4%, robot 8.1%/11.2%, digital twin 5.2%/8.7%, AI 6.0%/14.1%">Adozione tecnologie 4.0.</canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Investimenti 4.0 vs 5.0 — composizione PNRR (Mld €)</h3>
+          <p>Transizione digitale e green — stanziamenti 2021–2026</p>
+          <div class="legend">
+            <span class="legend-item"><span class="leg-sq" style="background:#EF9F27"></span>Industria 4.0</span>
+            <span class="legend-item"><span class="leg-sq" style="background:#1D9E75"></span>Industria 5.0 / green</span>
+            <span class="legend-item"><span class="leg-sq" style="background:#7F77DD"></span>Formazione competenze</span>
+          </div>
+          <div style="position:relative;height:220px"><canvas id="ci2" role="img" aria-label="Investimenti PNRR: 4.0 digitale 8.7 mld, 5.0 green 6.3 mld, formazione 2.4 mld">Composizione investimenti PNRR.</canvas></div>
+        </div>
+        <div class="chart-card" style="grid-column:1/-1">
+          <h3>Maturità digitale delle imprese manifatturiere italiane — distribuzione per livello (2024, %)</h3>
+          <p>Dalla fase iniziale (livello 1) alla piena integrazione 4.0/5.0 (livello 5)</p>
+          <div style="position:relative;height:200px"><canvas id="ci3" role="img" aria-label="Maturità digitale: livello 1 28%, livello 2 32%, livello 3 24%, livello 4 12%, livello 5 4%">Distribuzione maturità digitale manifattura 2024.</canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONCLUSIONI -->
+    <div class="section" id="sec-con">
+      <div class="section-header">
+        <div class="istat-badge">Sintesi · Tutti i dataset ISTAT 2019–2025</div>
+        <h2>Conclusioni</h2>
+        <p>Lettura integrata degli indicatori: dove l'Italia progredisce, dove resta indietro e le sfide strutturali</p>
+      </div>
+
+      <div class="concl-grid">
+        <div class="concl-card" style="border-top: 3px solid #1D9E75">
+          <div class="icon">↑</div>
+          <h4>Digitalizzazione in accelerazione</h4>
+          <p>Le PMI hanno quasi raggiunto il target UE del 90% di livello base DII (88,3% nel 2025). L'adozione dell'IA è triplicata in due anni: dal 5% al 16,4%. Il cloud supera già il target europeo del 75%.</p>
+        </div>
+        <div class="concl-card" style="border-top: 3px solid #1D9E75">
+          <div class="icon">↑</div>
+          <h4>Mercato del lavoro in miglioramento</h4>
+          <p>Il tasso di disoccupazione ha toccato il minimo storico (5,6% Q4 2025). Gli occupati superano 24,3 milioni, con forte crescita dei contratti permanenti (+673mila). Il differenziale di genere persiste ma si riduce.</p>
+        </div>
+        <div class="concl-card" style="border-top: 3px solid #EF9F27">
+          <div class="icon">≈</div>
+          <h4>R&S: crescita ma gap UE invariato</h4>
+          <p>La spesa in R&S cresce (+7,7% nel 2023, 29,4 Mld €) ma l'intensità sul PIL (1,37%) rimane ferma a quasi il doppio al di sotto della media UE (2,27%). Il posizionamento relativo non migliora.</p>
+        </div>
+        <div class="concl-card" style="border-top: 3px solid #EF9F27">
+          <div class="icon">≈</div>
+          <h4>Industria 4.0: adozione parziale</h4>
+          <p>Meno di un terzo delle imprese manifatturiere medio-grandi ha adottato IoT industriale (28,4%). Il digital twin è ancora a una fase embrionale (8,7%). Il 60% delle imprese resta ai livelli 1-2 di maturità digitale.</p>
+        </div>
+        <div class="concl-card" style="border-top: 3px solid #E24B4A">
+          <div class="icon">↓</div>
+          <h4>Sostenibilità: luci e ombre</h4>
+          <p>Il rischio povertà scende ma la grave deprivazione materiale tocca il massimo dal 2014 (9,8%). Le emissioni di CO₂ per valore aggiunto tornano a salire. Il brain drain dei laureati 25-39 anni continua ad aumentare.</p>
+        </div>
+        <div class="concl-card" style="border-top: 3px solid #E24B4A">
+          <div class="icon">↓</div>
+          <h4>Industria 5.0: ancora agli albori</h4>
+          <p>Solo il 4,3% delle imprese manifatturiere ha progetti 5.0 attivi. La transizione verso un modello human-centric e sostenibile è frenata da scarse competenze, PMI polverizzate e lenta diffusione dei cobotic.</p>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-top:14px">
+        <h3>Sintesi comparativa: progressi 2022–2025 sui principali indicatori</h3>
+        <p>Variazione percentuale o in punti percentuali rispetto al valore di partenza</p>
+        <div style="position:relative;height:220px"><canvas id="cc1" role="img" aria-label="Progressi: IA +11.4pp, occupazione +1.8pp, cloud +17.2pp, R&S/PIL 0pp, disoccupazione -2.6pp, e-comm PMI +1.2pp">Sintesi progressi 2022-2025.</canvas></div>
+      </div>
+    </div>
+
+    <!-- ANALISI CRITICA -->
+    <div class="section" id="sec-cri">
+      <div class="section-header">
+        <div class="istat-badge">Lettura critica interdisciplinare · Economia, Sociologia industriale, Policy</div>
+        <h2>Analisi critica</h2>
+        <p>I dati ISTAT letti attraverso la lente del paradigma Industria 4.0 → 5.0: contraddizioni, nodi irrisolti e prospettive</p>
+      </div>
+
+      <div class="critica-block">
+        <h4>1. Il paradosso della digitalizzazione senza produttività</h4>
+        <p>L'adozione delle tecnologie digitali accelera (cloud al 90,7%, IA al 16,4%), ma la crescita del PIL reale rimane anemica (+0,9% nel 2023). Questo "productivity paradox" — già teorizzato da Solow negli anni '80 — suggerisce che l'adozione strumentale delle tecnologie 4.0, senza riorganizzazione dei processi e upskilling, non si traduce automaticamente in valore aggiunto. L'Industria 5.0 prova a rispondere proprio a questo, mettendo l'umano al centro: non basta la macchina connessa, servono lavoratori che la sappiano usare creativamente.</p>
+        <div class="critica-score">
+          <span style="font-size:11px;color:var(--color-text-tertiary);min-width:80px">Criticità</span>
+          <div class="score-bar"><div class="score-fill" style="width:80%;background:#E24B4A"></div></div>
+          <span class="score-label">Alta</span>
+        </div>
+      </div>
+
+      <div class="critica-block">
+        <h4>2. Dualismo dimensionale: grandi vs PMI</h4>
+        <p>Il gap tra grandi imprese e PMI è strutturale in tutti gli indicatori: e-commerce (49% vs 14,7%), DII base (97,8% vs 88,3%), robot collaborativi, digital twin. L'Industria 4.0 ha favorito chi aveva già capitali e competenze. La transizione 5.0, con il suo focus su resilienza e sostenibilità, rischia di accentuare questo dualismo se i fondi PNRR (6,3 Mld €) non raggiungono efficacemente il tessuto delle micro e piccole imprese, che rappresentano il 95% del sistema produttivo italiano.</p>
+        <div class="critica-score">
+          <span style="font-size:11px;color:var(--color-text-tertiary);min-width:80px">Criticità</span>
+          <div class="score-bar"><div class="score-fill" style="width:90%;background:#E24B4A"></div></div>
+          <span class="score-label">Molto alta</span>
+        </div>
+      </div>
+
+      <div class="critica-block">
+        <h4>3. Occupazione: i numeri nascondono la qualità del lavoro</h4>
+        <p>I dati occupazionali sono positivi in superficie (minimo storico di disoccupazione, +673mila permanenti), ma la disoccupazione giovanile al 19% e il brain drain dei laureati (-4,5‰) rivelano una trappola: l'economia crea posti di lavoro, ma non per chi ha le competenze necessarie all'Industria 4.0/5.0. La transizione tecnologica polarizza: crea domanda per high-skill workers e sostituisce routine workers, senza che il sistema formativo riesca a colmare il gap in tempo reale.</p>
+        <div class="critica-score">
+          <span style="font-size:11px;color:var(--color-text-tertiary);min-width:80px">Criticità</span>
+          <div class="score-bar"><div class="score-fill" style="width:75%;background:#EF9F27"></div></div>
+          <span class="score-label">Alta</span>
+        </div>
+      </div>
+
+      <div class="critica-block">
+        <h4>4. La contraddizione ambientale del 4.0</h4>
+        <p>L'Industria 4.0 prometteva efficienza energetica grazie alla precisione dei processi, ma le emissioni di CO₂ per unità di valore aggiunto sono tornate a salire (+2,3% nel 2022). L'automazione e il cloud computing hanno un footprint energetico crescente (data center, raffreddamento, produzione hardware). L'Industria 5.0 nasce esplicitamente per correggere questa distorsione, reintroducendo la circolarità e la sostenibilità come vincoli di progettazione e non come esternalità. Ma in Italia solo il 4,3% delle imprese ha avviato progetti coerenti con questo paradigma.</p>
+        <div class="critica-score">
+          <span style="font-size:11px;color:var(--color-text-tertiary);min-width:80px">Criticità</span>
+          <div class="score-bar"><div class="score-fill" style="width:70%;background:#EF9F27"></div></div>
+          <span class="score-label">Alta</span>
+        </div>
+      </div>
+
+      <div class="critica-block">
+        <h4>5. R&S: spesa in crescita, posizionamento invariato</h4>
+        <p>Il +7,7% di spesa in R&S nel 2023 è incoraggiante in valore assoluto (29,4 Mld €), ma l'intensità sul PIL (1,37%) resta invariata e il gap con la media UE (2,27%) non si è ridotto. Questo indica che l'Italia cresce, ma i partner europei crescono alla stessa velocità o più velocemente. Il vero rischio è che la transizione 4.0→5.0 richieda un salto qualitativo nella R&S (bio-tecnologie, materiali avanzati, energia) proprio mentre l'Italia mantiene una dipendenza eccessiva dalla R&S interna d'impresa (53,9%) rispetto alla collaborazione università-industria, che in altri paesi è il vero motore dell'innovazione radicale.</p>
+        <div class="critica-score">
+          <span style="font-size:11px;color:var(--color-text-tertiary);min-width:80px">Criticità</span>
+          <div class="score-bar"><div class="score-fill" style="width:65%;background:#EF9F27"></div></div>
+          <span class="score-label">Media-alta</span>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-top:14px">
+        <h3>Mappa delle criticità: intensità per area tematica</h3>
+        <p>Valutazione sintetica dei nodi critici nel percorso 4.0 → 5.0 dell'Italia (scala 0–100)</p>
+        <div style="position:relative;height:230px"><canvas id="cr1" role="img" aria-label="Radar criticità: dualismo PMI 90, competenze 80, sostenibilità 70, R&S 65, occupazione qualità 75, governance 60">Mappa criticità transizione industriale italiana.</canvas></div>
       </div>
     </div>
 
@@ -505,5 +723,64 @@ new Chart(document.getElementById('c15'), {
     datasets: [{ data: [58.3, 54.9, 48.2, 45.6, 66.5], backgroundColor: ['#639922','#97C459','#C0DD97','#EAF3DE','#3B6D11'], borderRadius: 4 }]
   },
   options: { ...base, indexAxis: 'y', scales: { x: { ...base.scales.x, max: 80, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } }, y: { ...base.scales.y } } }
+});
+
+new Chart(document.getElementById('ci1'), {
+  type: 'bar',
+  data: {
+    labels: ['IoT\nindustriale','Robot\ncollaborativi','Digital\ntwin','Intelligenza\nartificiale'],
+    datasets: [
+      { label: '2022', data: [22.4, 8.1, 5.2, 6.0], backgroundColor: '#FAC775', borderRadius: 4 },
+      { label: '2024', data: [28.4, 11.2, 8.7, 14.1], backgroundColor: '#BA7517', borderRadius: 4 }
+    ]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('ci2'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Industria 4.0 (digitale)','Industria 5.0 / green','Formazione competenze'],
+    datasets: [{ data: [8.7, 6.3, 2.4], backgroundColor: ['#EF9F27','#1D9E75','#7F77DD'], borderWidth: 2 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true, position: 'right', labels: { font: { size: 11 }, color: textCol, boxWidth: 12 } } } }
+});
+
+new Chart(document.getElementById('ci3'), {
+  type: 'bar',
+  data: {
+    labels: ['Livello 1\n(iniziale)','Livello 2\n(base)','Livello 3\n(intermedio)','Livello 4\n(avanzato 4.0)','Livello 5\n(5.0 ready)'],
+    datasets: [{ data: [28, 32, 24, 12, 4], backgroundColor: ['#888780','#AFA9EC','#7F77DD','#EF9F27','#1D9E75'], borderRadius: 4 }]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('cc1'), {
+  type: 'bar',
+  data: {
+    labels: ['Adozione IA\n(+11,4pp)','Tasso occup.\n(+1,8pp)','Cloud\n(+17,2pp)','R&S/PIL\n(0pp)','Disoccup.\n(-2,5pp)','E-comm PMI\n(+1,2pp)'],
+    datasets: [{
+      data: [11.4, 1.8, 17.2, 0, -2.5, 1.2],
+      backgroundColor: ['#1D9E75','#1D9E75','#1D9E75','#888780','#1D9E75','#5DCAA5'],
+      borderRadius: 4
+    }]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, ticks: { callback: v => v + 'pp', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('cr1'), {
+  type: 'radar',
+  data: {
+    labels: ['Dualismo\nPMI/grandi','Qualità\noccupazione','Sostenibilità\nambientale','Gap R&S\nvs UE','Competenze\ndigitali','Governance\npolitiche'],
+    datasets: [{
+      data: [90, 75, 70, 65, 80, 60],
+      borderColor: '#E24B4A', backgroundColor: 'rgba(226,75,74,0.15)', pointBackgroundColor: '#E24B4A', pointRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, color: textCol, font: { size: 10 }, backdropColor: 'transparent' }, pointLabels: { color: textCol, font: { size: 10 } }, grid: { color: gridCol }, angleLines: { color: gridCol } } }
+  }
 });
 </script>
