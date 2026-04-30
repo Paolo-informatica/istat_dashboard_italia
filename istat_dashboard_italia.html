@@ -1,0 +1,509 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  --bg:#0b1220;
+  --card: rgba(255,255,255,0.06);
+  --card2: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.10);
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --accent:#378ADD;
+  --radius:14px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Inter', sans-serif;
+  background: radial-gradient(circle at top, #1f2937, #0b1220 60%, #050814);
+  color:var(--text);
+  padding:24px;
+}
+
+.page{max-width:1650px;margin:0 auto}
+
+.layout{
+  display:flex;
+  min-height:700px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  backdrop-filter: blur(12px);
+  box-shadow:0 25px 70px rgba(0,0,0,0.45);
+}
+
+.sidebar{
+  width:240px;
+  background:rgba(255,255,255,0.04);
+  border-right:1px solid var(--border);
+  padding:1rem 0;
+}
+
+.sidebar-title{
+  font-size:11px;
+  padding:0 1rem 1rem;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+}
+
+.nav-item{
+  padding:10px 14px;
+  cursor:pointer;
+  font-size:13px;
+  color:var(--muted);
+  display:flex;
+  gap:8px;
+  align-items:center;
+  border-left:3px solid transparent;
+  transition:0.2s;
+}
+
+.nav-item:hover{background:rgba(255,255,255,0.05);color:var(--text)}
+.nav-item.active{background:rgba(55,138,221,0.12);border-left:3px solid var(--accent);color:var(--text)}
+
+.nav-dot{width:8px;height:8px;border-radius:50%}
+
+.main{flex:1;padding:18px;overflow:auto}
+
+.section{display:none}
+.section.active{display:block}
+
+.section-header h2{font-size:18px;font-weight:600}
+.section-header p{font-size:12px;color:var(--muted);margin-top:4px}
+
+.kpi-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:12px;
+  margin:18px 0;
+}
+
+.kpi{
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;}
+  
+canvas{max-width:100%}
+
+body { font-family: var(--font-sans); }
+.layout { display: flex; min-height: 600px; }
+.sidebar { width: 210px; flex-shrink: 0; border-right: 0.5px solid var(--color-border-tertiary); padding: 1rem 0; background: var(--color-background-secondary); }
+.sidebar-title { font-size: 11px; font-weight: 500; color: var(--color-text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; padding: 0 1rem 0.5rem; }
+.nav-item { display: flex; align-items: center; gap: 8px; padding: 8px 1rem; font-size: 13px; cursor: pointer; color: var(--color-text-secondary); border-left: 2px solid transparent; transition: background 0.15s; }
+.nav-item:hover { background: var(--color-background-primary); color: var(--color-text-primary); }
+.nav-item.active { background: var(--color-background-primary); color: var(--color-text-primary); border-left: 2px solid #378ADD; font-weight: 500; }
+.nav-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.main { flex: 1; overflow: hidden; padding: 1.25rem 1.5rem; }
+.section { display: none; }
+.section.active { display: block; }
+.section-header { margin-bottom: 1.25rem; }
+.section-header h2 { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+.section-header p { font-size: 12px; color: var(--color-text-secondary); margin-top: 3px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+.kpi { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 12px; }
+.kpi-label { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; }
+.kpi-value { font-size: 20px; font-weight: 500; color: var(--color-text-primary); }
+.kpi-sub { font-size: 11px; color: var(--color-text-tertiary); margin-top: 2px; }
+.kpi-badge { display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-top: 4px; font-weight: 500; }
+.badge-up { background: #EAF3DE; color: #3B6D11; }
+.badge-down { background: #FCEBEB; color: #A32D2D; }
+.charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.charts-grid.single { grid-template-columns: 1fr; }
+.chart-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; }
+.chart-card h3 { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.chart-card p { font-size: 11px; color: var(--color-text-tertiary); margin-bottom: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; font-size: 11px; color: var(--color-text-secondary); }
+.legend-item { display: flex; align-items: center; gap: 4px; }
+.leg-sq { width: 9px; height: 9px; border-radius: 2px; }
+.istat-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; background: #E6F1FB; color: #185FA5; padding: 3px 8px; border-radius: 4px; margin-bottom: 1rem; font-weight: 500; }
+</style>
+
+<center><h2 class="sr-only">Dashboard ISTAT Italia — statistiche su innovazione, digitalizzazione, imprese, occupazione e sostenibilità</h2></center>
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-title">Temi</div>
+    <div class="nav-item active" onclick="showSection('dig')" id="nav-dig"><span class="nav-dot" style="background:#378ADD"></span>Digitalizzazione</div>
+    <div class="nav-item" onclick="showSection('inn')" id="nav-inn"><span class="nav-dot" style="background:#1D9E75"></span>Innovazione</div>
+    <div class="nav-item" onclick="showSection('occ')" id="nav-occ"><span class="nav-dot" style="background:#D85A30"></span>Occupazione</div>
+    <div class="nav-item" onclick="showSection('imp')" id="nav-imp"><span class="nav-dot" style="background:#7F77DD"></span>Imprese</div>
+    <div class="nav-item" onclick="showSection('sos')" id="nav-sos"><span class="nav-dot" style="background:#639922"></span>Sostenibilità</div>
+    <div style="margin-top: 2rem; padding: 0 1rem;">
+      <div style="font-size: 10px; color: var(--color-text-tertiary); line-height: 1.5;">Fonte: ISTAT<br>Dati 2019–2025</div>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- DIGITALIZZAZIONE -->
+    <div class="section active" id="sec-dig">
+      <div class="section-header">
+        <div class="istat-badge">istat.it — Imprese e ICT 2025</div>
+        <h2>Digitalizzazione delle imprese</h2>
+        <p>Indicatori di transizione digitale (DII) e adozione tecnologie nelle imprese italiane con ≥10 addetti</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">PMI livello base DII</div><div class="kpi-value">88,3%</div><div class="kpi-sub">2025 · target UE 90%</div><span class="kpi-badge badge-up">+20,2pp vs 2023</span></div>
+        <div class="kpi"><div class="kpi-label">Grandi imprese DII base</div><div class="kpi-value">97,8%</div><div class="kpi-sub">≥250 addetti, 2024</div></div>
+        <div class="kpi"><div class="kpi-label">Uso intelligenza artificiale</div><div class="kpi-value">16,4%</div><div class="kpi-sub">imprese 10+ addetti, 2025</div><span class="kpi-badge badge-up">+8,2pp vs 2024</span></div>
+        <div class="kpi"><div class="kpi-label">Cloud computing avanzato</div><div class="kpi-value">68,1%</div><div class="kpi-sub">imprese 10+ addetti, 2025</div><span class="kpi-badge badge-up">+90,7% target UE</span></div>
+        <div class="kpi"><div class="kpi-label">Banda larga ≥30 Mbit/s</div><div class="kpi-value">88,8%</div><div class="kpi-sub">imprese 10+, 2024</div></div>
+        <div class="kpi"><div class="kpi-label">PMI vendite online</div><div class="kpi-value">14,7%</div><div class="kpi-sub">2024 · UE: 20,1%</div></div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Adozione IA nelle imprese (%)</h3>
+          <p>Imprese con almeno 10 addetti — evoluzione 2023–2025</p>
+          <div class="legend"><span class="legend-item"><span class="leg-sq" style="background:#378ADD"></span>% imprese con IA</span><span class="legend-item"><span class="leg-sq" style="background:#1D9E75"></span>Grandi imprese</span></div>
+          <div style="position:relative;height:200px"><canvas id="c1" role="img" aria-label="Adozione IA imprese italiane 2023-2025: 5%, 8.2%, 16.4%">Dati: 5% (2023), 8.2% (2024), 16.4% (2025).</canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>PMI — livello base digitalizzazione DII (%)</h3>
+          <p>Progressione verso obiettivo europeo 2030 (90%)</p>
+          <div class="legend"><span class="legend-item"><span class="leg-sq" style="background:#7F77DD"></span>Italia PMI</span><span class="legend-item"><span class="leg-sq" style="background:#E24B4A" style="border:1px dashed #E24B4A"></span>Target UE 2030</span></div>
+          <div style="position:relative;height:200px"><canvas id="c2" role="img" aria-label="DII base PMI italiane: 68.1% 2023, 70.2% 2024, 88.3% 2025">Dati: 68.1% 2023, 70.2% 2024, 88.3% 2025.</canvas></div>
+        </div>
+        <div class="chart-card" style="grid-column:1/-1">
+          <h3>Ambiti di utilizzo dell'IA nelle imprese (2024, % sul totale adottanti)</h3>
+          <p>Marketing e vendite in testa, forte crescita in R&S e processi amministrativi</p>
+          <div style="position:relative;height:220px"><canvas id="c3" role="img" aria-label="Ambiti IA imprese: marketing 35.7%, processi admin 28.2%, R&S 24.6%, sicurezza ICT 18%, logistica 12%, produzione 15%">Principali aree: marketing 35.7%, amministrazione 28.2%, R&S 24.6%.</canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INNOVAZIONE -->
+    <div class="section" id="sec-inn">
+      <div class="section-header">
+        <div class="istat-badge">istat.it — R&S 2023-2025 · Innovazione Imprese 2022</div>
+        <h2>Innovazione e ricerca & sviluppo</h2>
+        <p>Spesa in R&S, intensità innovativa e settori protagonisti dell'innovazione in Italia</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Spesa R&S totale 2023</div><div class="kpi-value">29,4 Mld €</div><div class="kpi-sub">+7,7% vs 2022</div><span class="kpi-badge badge-up">+7,7%</span></div>
+        <div class="kpi"><div class="kpi-label">Intensità R&S / PIL</div><div class="kpi-value">1,37%</div><div class="kpi-sub">2023 · media UE: 2,27%</div></div>
+        <div class="kpi"><div class="kpi-label">R&S imprese / PIL</div><div class="kpi-value">0,80%</div><div class="kpi-sub">stabile vs 2022</div></div>
+        <div class="kpi"><div class="kpi-label">Spesa innovazione imprese</div><div class="kpi-value">30,6 Mld €</div><div class="kpi-sub">2022 · 5.400 €/addetto</div></div>
+        <div class="kpi"><div class="kpi-label">R&S pubblica 2024 prev.</div><div class="kpi-value">+6,6%</div><div class="kpi-sub">vs 2023</div><span class="kpi-badge badge-up">crescita</span></div>
+        <div class="kpi"><div class="kpi-label">Stanziamenti PA per R&S</div><div class="kpi-value">13,5 Mld €</div><div class="kpi-sub">2023 · +4,8% vs 2022</div></div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Spesa R&S per settore (2023, Mld €)</h3>
+          <p>Imprese, università e istituzioni pubbliche</p>
+          <div class="legend"><span class="legend-item"><span class="leg-sq" style="background:#7F77DD"></span>Imprese</span><span class="legend-item"><span class="leg-sq" style="background:#1D9E75"></span>Università</span><span class="legend-item"><span class="leg-sq" style="background:#378ADD"></span>Pubbliche</span><span class="legend-item"><span class="leg-sq" style="background:#D85A30"></span>Non profit</span></div>
+          <div style="position:relative;height:200px"><canvas id="c4" role="img" aria-label="Spesa R&S 2023 per settore: Imprese 16.3 mld, Università 8.1 mld, Pubbliche 4.4 mld, Non profit 0.6 mld">Spesa R&S per settore.</canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Evoluzione intensità R&S/PIL (%)</h3>
+          <p>Italia vs media UE27 — anni 2019-2023</p>
+          <div class="legend"><span class="legend-item"><span class="leg-sq" style="background:#378ADD"></span>Italia</span><span class="legend-item"><span class="leg-sq" style="background:#E24B4A"></span>Media UE27</span></div>
+          <div style="position:relative;height:200px"><canvas id="c5" role="img" aria-label="Intensità R&S Italia vs UE27 2019-2023">Italia distante dalla media UE27 (1.37% vs 2.27%).</canvas></div>
+        </div>
+        <div class="chart-card" style="grid-column:1/-1">
+          <h3>Composizione spesa per innovazione nelle imprese (2022, %)</h3>
+          <p>R&S interna è la voce principale (53,9%), seguita da investimenti in conto capitale (14,7%)</p>
+          <div style="position:relative;height:200px"><canvas id="c6" role="img" aria-label="Spesa innovazione: R&S interna 53.9%, R&S esterna 9.1%, capitale 14.7%, personale 10%, acquisti 8.7%">Composizione: R&S interna 53.9%, capitale 14.7%, personale 10%.</canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OCCUPAZIONE -->
+    <div class="section" id="sec-occ">
+      <div class="section-header">
+        <div class="istat-badge">istat.it — Occupati e Disoccupati 2023–2025</div>
+        <h2>Mercato del lavoro</h2>
+        <p>Tassi di occupazione, disoccupazione e andamento degli occupati in Italia</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Tasso occupazione (mar 2025)</div><div class="kpi-value">62,5%</div><div class="kpi-sub">+0,9pp vs mar 2024</div><span class="kpi-badge badge-up">+0,9pp</span></div>
+        <div class="kpi"><div class="kpi-label">Tasso disoccupazione</div><div class="kpi-value">5,6%</div><div class="kpi-sub">Q4 2025 · minimo storico</div><span class="kpi-badge badge-down">-0,5pp</span></div>
+        <div class="kpi"><div class="kpi-label">Disoccupazione giovanile</div><div class="kpi-value">19,0%</div><div class="kpi-sub">15-24 anni, mar 2025</div></div>
+        <div class="kpi"><div class="kpi-label">Occupati totali (mar 2025)</div><div class="kpi-value">24,3 Mln</div><div class="kpi-sub">+450mila vs mar 2024</div><span class="kpi-badge badge-up">+1,9%</span></div>
+        <div class="kpi"><div class="kpi-label">Dipendenti permanenti</div><div class="kpi-value">16,56 Mln</div><div class="kpi-sub">mar 2025</div><span class="kpi-badge badge-up">+673mila</span></div>
+        <div class="kpi"><div class="kpi-label">Occupazione laureati</div><div class="kpi-value">82,6%</div><div class="kpi-sub">2025 · vs 45,6% licenza media</div></div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Tasso di disoccupazione (%) — 2022–2025</h3>
+          <p>Totale e giovanile (15–24 anni)</p>
+          <div class="legend"><span class="legend-item"><span class="leg-sq" style="background:#D85A30"></span>Totale</span><span class="legend-item"><span class="leg-sq" style="background:#EF9F27"></span>Giovanile</span></div>
+          <div style="position:relative;height:200px"><canvas id="c7" role="img" aria-label="Tasso disoccupazione totale e giovanile 2022-2025">Dati disoccupazione Italia 2022-2025.</canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Tasso di occupazione (%) — 2022–2025</h3>
+          <p>Trend annuale e per genere (ultimi dati disponibili)</p>
+          <div class="legend"><span class="legend-item"><span class="leg-sq" style="background:#378ADD"></span>Totale</span><span class="legend-item"><span class="leg-sq" style="background:#1D9E75"></span>Uomini</span><span class="legend-item"><span class="leg-sq" style="background:#D4537E"></span>Donne</span></div>
+          <div style="position:relative;height:200px"><canvas id="c8" role="img" aria-label="Tasso occupazione totale, uomini e donne 2022-2025">Occupazione per genere.</canvas></div>
+        </div>
+        <div class="chart-card" style="grid-column:1/-1">
+          <h3>Occupati per tipo di contratto (milioni, mar 2025)</h3>
+          <p>Dipendenti permanenti, a termine e autonomi</p>
+          <div style="position:relative;height:180px"><canvas id="c9" role="img" aria-label="Occupati per tipo contratto: permanenti 16.56 mln, autonomi 5.15 mln, termine 2.59 mln">Distribuzione contratti di lavoro marzo 2025.</canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPRESE -->
+    <div class="section" id="sec-imp">
+      <div class="section-header">
+        <div class="istat-badge">istat.it — Censimento Imprese · Rapporto Competitività 2024</div>
+        <h2>Struttura e performance delle imprese</h2>
+        <p>E-commerce, connettività, dimensione aziendale e sostenibilità economico-finanziaria</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Imprese con vendite online</div><div class="kpi-value">20,4%</div><div class="kpi-sub">≥10 addetti · 2024</div></div>
+        <div class="kpi"><div class="kpi-label">Quota fatturato online</div><div class="kpi-value">16,9%</div><div class="kpi-sub">fatturato totale · 2024</div></div>
+        <div class="kpi"><div class="kpi-label">Grandi imprese e-comm.</div><div class="kpi-value">49,0%</div><div class="kpi-sub">≥250 addetti · 2024</div></div>
+        <div class="kpi"><div class="kpi-label">Crescita PIL reale 2023</div><div class="kpi-value">+0,9%</div><div class="kpi-sub">traino: investimenti +4,7%</div></div>
+        <div class="kpi"><div class="kpi-label">Crescita occupazione 2023</div><div class="kpi-value">+467mila</div><div class="kpi-sub">unità lavorative</div><span class="kpi-badge badge-up">+2,0%</span></div>
+        <div class="kpi"><div class="kpi-label">Banda ≥1 Giga (grandi)</div><div class="kpi-value">35,9%</div><div class="kpi-sub">≥250 addetti · 2024</div></div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Vendite online per dimensione aziendale (2024, %)</h3>
+          <p>Imprese che vendono via web o EDI</p>
+          <div class="legend"><span class="legend-item"><span class="leg-sq" style="background:#7F77DD"></span>% imprese</span></div>
+          <div style="position:relative;height:200px"><canvas id="c10" role="img" aria-label="Vendite online per dimensione: 10-49 add 19.1%, 50-249 add 35.4%, 250+ add 49%">Imprese con vendite online per classe dimensionale.</canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Adozione software gestionali — imprese 10+ (%, 2023–2025)</h3>
+          <p>Crescita di 7 punti percentuali in 2 anni</p>
+          <div class="legend"><span class="legend-item"><span class="leg-sq" style="background:#1D9E75"></span>% imprese con ERP/gestionale</span></div>
+          <div style="position:relative;height:200px"><canvas id="c11" role="img" aria-label="Software gestionali: 49% 2023, 52% 2024, 56% 2025">Adozione software gestionale 2023-2025.</canvas></div>
+        </div>
+        <div class="chart-card" style="grid-column:1/-1">
+          <h3>Analisi dati e cloud: avanzamento verso target UE 2030 (obiettivo 75%)</h3>
+          <p>Progressione indicatori Decennio Digitale — imprese con ≥10 addetti</p>
+          <div style="position:relative;height:200px"><canvas id="c12" role="img" aria-label="Cloud computing: 73.5% 2023, 90.7% 2025. Analisi dati: 35.5% 2023, 56.9% 2025. IA: 10.9% 2024, 21.9% 2025">Obiettivi Decennio Digitale UE.</canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOSTENIBILITA -->
+    <div class="section" id="sec-sos">
+      <div class="section-header">
+        <div class="istat-badge">istat.it — Rapporto SDGs 2024 · BES</div>
+        <h2>Sostenibilità e obiettivi di sviluppo</h2>
+        <p>Indicatori SDGs Agenda 2030 — posizionamento dell'Italia e aree di miglioramento</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Rischio povertà/esclusione</div><div class="kpi-value">22,8%</div><div class="kpi-sub">2023 · -1,6pp vs 2022</div><span class="kpi-badge badge-down">13,4 mln persone</span></div>
+        <div class="kpi"><div class="kpi-label">Grave deprivazione mat.</div><div class="kpi-value">9,8%</div><div class="kpi-sub">2023 · massimo dal 2014</div><span class="kpi-badge badge-down">peggioramento</span></div>
+        <div class="kpi"><div class="kpi-label">CO₂ per mil. € valore agg.</div><div class="kpi-value">158,5 t</div><div class="kpi-sub">2022 · era 154,9 nel 2021</div><span class="kpi-badge badge-down">+2,3%</span></div>
+        <div class="kpi"><div class="kpi-label">Occupazione laureati</div><div class="kpi-value">82,6%</div><div class="kpi-sub">2025 · SDG 8</div><span class="kpi-badge badge-up">+0,4pp</span></div>
+        <div class="kpi"><div class="kpi-label">R&S su PIL (SDG 9)</div><div class="kpi-value">1,37%</div><div class="kpi-sub">Italia · UE: 2,27% (15° posto)</div></div>
+        <div class="kpi"><div class="kpi-label">Brain drain netto (2022)</div><div class="kpi-value">-4,5‰</div><div class="kpi-sub">laureati 25-39 anni</div><span class="kpi-badge badge-down">in aumento</span></div>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Indicatori chiave SDGs — posizionamento Italia</h3>
+          <p>Progresso verso i 17 obiettivi Agenda 2030 (scala 0-100)</p>
+          <div style="position:relative;height:230px"><canvas id="c13" role="img" aria-label="Radar SDGs Italia: lavoro 72, innovazione 48, disuguaglianze 55, istruzione 65, salute 70, clima 40">Radar degli SDGs chiave per l'Italia.</canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Povertà e deprivazione materiale (%, 2019–2023)</h3>
+          <p>SDG 1 — Sconfiggere la povertà</p>
+          <div class="legend"><span class="legend-item"><span class="leg-sq" style="background:#E24B4A"></span>Rischio povertà/esclusione</span><span class="legend-item"><span class="leg-sq" style="background:#EF9F27"></span>Grave deprivazione</span></div>
+          <div style="position:relative;height:180px"><canvas id="c14" role="img" aria-label="Rischio povertà 2019-2023 e grave deprivazione">Andamento povertà in Italia.</canvas></div>
+        </div>
+        <div class="chart-card" style="grid-column:1/-1">
+          <h3>Driver dell'innovazione sostenibile nelle imprese (% innovatori, 2022)</h3>
+          <p>Fattori che spingono le imprese verso innovazioni a basso impatto ambientale</p>
+          <div style="position:relative;height:180px"><canvas id="c15" role="img" aria-label="Driver sostenibilità: normativa 58.3%, volontario 54.9%, agevolazioni 48.2%, domanda eco 45.6%">Driver innovazione sostenibile.</canvas></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  document.getElementById('nav-' + id).classList.add('active');
+}
+
+const isDark = matchMedia('(prefers-color-scheme: dark)').matches;
+const textCol = 'rgba(255,255,255,1)';
+const gridCol = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+
+const base = {
+  responsive: true, maintainAspectRatio: false,
+  plugins: { legend: { display: false } },
+  scales: {
+    x: { ticks: { color: textCol, font: { size: 11 } }, grid: { color: gridCol } },
+    y: { ticks: { color: textCol, font: { size: 11 } }, grid: { color: gridCol } }
+  }
+};
+
+new Chart(document.getElementById('c1'), {
+  type: 'bar',
+  data: {
+    labels: ['2023','2024','2025'],
+    datasets: [
+      { label: 'Tutte le imprese (%)', data: [5.0, 8.2, 16.4], backgroundColor: '#378ADD', borderRadius: 4 },
+      { label: 'Grandi imprese (%)', data: [23.6, 30.0, 53.0], backgroundColor: '#1D9E75', borderRadius: 4 }
+    ]
+  },
+  options: { ...base, plugins: { legend: { display: false } } }
+});
+
+new Chart(document.getElementById('c2'), {
+  type: 'line',
+  data: {
+    labels: ['2022','2023','2024','2025'],
+    datasets: [
+      { label: 'Italia PMI', data: [64.0, 68.1, 70.2, 88.3], borderColor: '#7F77DD', backgroundColor: 'rgba(127,119,221,0.1)', fill: true, tension: 0.3, pointRadius: 4 },
+      { label: 'Target UE 90%', data: [90, 90, 90, 90], borderColor: '#E24B4A', borderDash: [5,4], pointRadius: 0 }
+    ]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, min: 55, max: 100 } } }
+});
+
+new Chart(document.getElementById('c3'), {
+  type: 'bar',
+  data: {
+    labels: ['Marketing\ne vendite', 'Processi\namministrativi', 'R&S e\ninnovazione', 'Processi di\nproduzione', 'Sicurezza\nICT', 'Gestione\nfinanziaria'],
+    datasets: [{ data: [35.7, 28.2, 24.6, 15.0, 18.0, 14.0], backgroundColor: ['#378ADD','#7F77DD','#1D9E75','#D85A30','#EF9F27','#D4537E'], borderRadius: 4 }]
+  },
+  options: { ...base, indexAxis: 'y', scales: { x: { ...base.scales.x, max: 45, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } }, y: { ...base.scales.y, ticks: { color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('c4'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Imprese (55%)','Università (27%)','Pubbliche (15%)','Non profit (3%)'],
+    datasets: [{ data: [16.3, 8.1, 4.4, 0.6], backgroundColor: ['#7F77DD','#1D9E75','#378ADD','#D85A30'], borderWidth: 2 }]
+  },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: true, position: 'right', labels: { font: { size: 11 }, color: textCol, boxWidth: 12 } } } }
+});
+
+new Chart(document.getElementById('c5'), {
+  type: 'line',
+  data: {
+    labels: ['2019','2020','2021','2022','2023'],
+    datasets: [
+      { label: 'Italia', data: [1.43, 1.51, 1.41, 1.37, 1.37], borderColor: '#378ADD', backgroundColor: 'rgba(55,138,221,0.08)', fill: true, tension: 0.3, pointRadius: 4 },
+      { label: 'Media UE27', data: [2.19, 2.27, 2.27, 2.27, 2.27], borderColor: '#E24B4A', borderDash: [5,4], pointRadius: 0 }
+    ]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, min: 1.0, max: 2.6, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('c6'), {
+  type: 'bar',
+  data: {
+    labels: ['R&S\ninterna','R&S\nesterna','Investimenti\ncapitale','Personale\ninterno','Acquisto\nbeni/servizi'],
+    datasets: [{ data: [53.9, 9.1, 14.7, 10.0, 8.7], backgroundColor: ['#7F77DD','#AFA9EC','#1D9E75','#5DCAA5','#9FE1CB'], borderRadius: 4 }]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('c7'), {
+  type: 'line',
+  data: {
+    labels: ['2022','2023','Q1 2024','Q3 2024','Q4 2024','Q1 2025','Q4 2025'],
+    datasets: [
+      { label: 'Totale', data: [8.1, 7.2, 7.2, 6.1, 6.2, 6.0, 5.5], borderColor: '#D85A30', backgroundColor: 'rgba(216,90,48,0.08)', fill: true, tension: 0.3, pointRadius: 3 },
+      { label: 'Giovanile', data: [23.7, 20.1, 20.1, 18.3, 19.4, 19.0, 18.5], borderColor: '#EF9F27', borderDash: [4,3], tension: 0.3, pointRadius: 3 }
+    ]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, min: 0, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('c8'), {
+  type: 'line',
+  data: {
+    labels: ['2022','2023','2024','Q1 2025','Q4 2025'],
+    datasets: [
+      { label: 'Totale', data: [60.7, 61.5, 62.3, 62.5, 62.4], borderColor: '#378ADD', tension: 0.3, pointRadius: 4 },
+      { label: 'Uomini', data: [70.2, 71.0, 71.8, 72.0, 72.1], borderColor: '#1D9E75', borderDash: [4,3], tension: 0.3, pointRadius: 4 },
+      { label: 'Donne', data: [51.1, 52.1, 52.8, 53.1, 52.9], borderColor: '#D4537E', borderDash: [2,3], tension: 0.3, pointRadius: 4 }
+    ]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, min: 45, max: 78, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('c9'), {
+  type: 'bar',
+  data: {
+    labels: ['Dipendenti\npermanenti','Autonomi','Dipendenti\na termine'],
+    datasets: [{ data: [16.56, 5.15, 2.59], backgroundColor: ['#378ADD','#1D9E75','#EF9F27'], borderRadius: 4 }]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, ticks: { callback: v => v + 'M', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('c10'), {
+  type: 'bar',
+  data: {
+    labels: ['10-49 add.','50-249 add.','250+ add.'],
+    datasets: [{ data: [19.1, 35.4, 49.0], backgroundColor: ['#AFA9EC','#7F77DD','#534AB7'], borderRadius: 4 }]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('c11'), {
+  type: 'line',
+  data: {
+    labels: ['2023','2024','2025'],
+    datasets: [{ data: [49, 52, 56], borderColor: '#1D9E75', backgroundColor: 'rgba(29,158,117,0.1)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#1D9E75' }]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, min: 40, max: 65, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('c12'), {
+  type: 'bar',
+  data: {
+    labels: ['Cloud\n2023','Cloud\n2025','Analisi dati\n2023','Analisi dati\n2025','IA\n2024','IA\n2025'],
+    datasets: [
+      { data: [73.5, 90.7, 35.5, 56.9, 10.9, 21.9], backgroundColor: ['#B5D4F4','#378ADD','#9FE1CB','#1D9E75','#D3D1C7','#888780'], borderRadius: 4 },
+      { data: [75, 75, 75, 75, 75, 75], type: 'line', borderColor: '#E24B4A', borderDash: [5,4], pointRadius: 0, label: 'Target UE 75%' }
+    ]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, min: 0, max: 100, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('c13'), {
+  type: 'radar',
+  data: {
+    labels: ['SDG 8\nLavoro dignitoso','SDG 9\nInnovazione','SDG 10\nDisuguaglianze','SDG 4\nIstruzione','SDG 3\nSalute','SDG 13\nClima'],
+    datasets: [{
+      data: [72, 48, 55, 65, 70, 40],
+      borderColor: '#1D9E75', backgroundColor: 'rgba(29,158,117,0.15)', pointBackgroundColor: '#1D9E75', pointRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: { r: { min: 0, max: 100, ticks: { stepSize: 25, color: textCol, font: { size: 10 }, backdropColor: 'transparent' }, pointLabels: { color: textCol, font: { size: 10 } }, grid: { color: gridCol }, angleLines: { color: gridCol } } }
+  }
+});
+
+new Chart(document.getElementById('c14'), {
+  type: 'line',
+  data: {
+    labels: ['2019','2020','2021','2022','2023'],
+    datasets: [
+      { label: 'Rischio povertà/esclusione', data: [25.6, 25.2, 25.4, 24.4, 22.8], borderColor: '#E24B4A', backgroundColor: 'rgba(226,75,74,0.08)', fill: true, tension: 0.3, pointRadius: 4 },
+      { label: 'Grave deprivazione', data: [8.5, 8.4, 9.4, 8.7, 9.8], borderColor: '#EF9F27', borderDash: [4,3], tension: 0.3, pointRadius: 4 }
+    ]
+  },
+  options: { ...base, scales: { ...base.scales, y: { ...base.scales.y, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } } } }
+});
+
+new Chart(document.getElementById('c15'), {
+  type: 'bar',
+  data: {
+    labels: ['Normativa\nambientale','Iniziative\nvolontarie','Agevolazioni\nfinanziarie','Domanda\neco-compat.','Reputazione\naziendale'],
+    datasets: [{ data: [58.3, 54.9, 48.2, 45.6, 66.5], backgroundColor: ['#639922','#97C459','#C0DD97','#EAF3DE','#3B6D11'], borderRadius: 4 }]
+  },
+  options: { ...base, indexAxis: 'y', scales: { x: { ...base.scales.x, max: 80, ticks: { callback: v => v + '%', color: textCol, font: { size: 11 } } }, y: { ...base.scales.y } } }
+});
+</script>
